@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work in Progress — Daily Planner</title>
+<style>
+:root{--pink:#f6cbd8;--deep:#a84f70;--pale:#fff5f8;--ink:#40343a;--muted:#887b82;--line:#f0dfe5;--white:#fff}*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8fa,#fdf0f4);font-family:Arial,sans-serif;color:var(--ink);min-height:100vh}.wrap{max-width:850px;margin:0 auto;padding:28px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--deep);font-weight:700}.date{font-size:13px;color:var(--muted)}h1{font-size:clamp(27px,5vw,38px);margin:8px 0}.sub{color:var(--muted);margin:0 0 22px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 28px #a84f7010;margin-bottom:17px}.progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.progress-num{font-size:25px;font-weight:700;color:var(--deep)}.track{height:9px;background:#f7e8ed;border-radius:20px;overflow:hidden;margin:13px 0 7px}.bar{height:100%;width:0;background:linear-gradient(90deg,#e9a9bf,#bd6c8b);transition:width .2s}.small{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tab{border:1px solid var(--line);background:#fff;color:var(--deep);padding:9px 14px;border-radius:30px;cursor:pointer}.tab.active{background:var(--deep);color:#fff;border-color:var(--deep)}.add{display:flex;gap:8px;margin:12px 0 5px}.add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;outline-color:var(--pink)}button{font:inherit}.add button{border:0;border-radius:12px;background:var(--deep);color:white;padding:0 17px;cursor:pointer}.list{list-style:none;padding:0;margin:12px 0 0}.item{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid #f7edf1}.item:last-child{border:0}.item input{accent-color:var(--deep);width:18px;height:18px}.item span{flex:1;overflow-wrap:anywhere}.item.done span{text-decoration:line-through;color:#aa9da3}.delete{border:0;background:transparent;color:#b58b9b;font-size:19px;cursor:pointer;padding:2px 7px}.empty{color:var(--muted);font-size:14px;padding:12px 0}.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}@media(max-width:520px){.wrap{padding:20px 13px}.panel{padding:16px}.top{align-items:flex-start;flex-direction:column}.add button{padding:0 13px}}
+
+.yoga-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.yoga-card{border:1px solid var(--line);border-radius:15px;padding:10px;display:flex;flex-direction:column;gap:6px;background:#fffafd}.yoga-card svg{width:100%;height:105px;background:#fff4f7;border-radius:10px}.yoga-card strong{color:var(--deep);font-size:14px}.yoga-card span{font-size:12px;color:var(--muted);line-height:1.45}@media(max-width:520px){.yoga-cards{grid-template-columns:1fr 1fr}.yoga-card{padding:8px}}
+</style></head><body><main class="wrap">
+<div class="top"><div class="brand">✿ Work in Progress</div><div class="date" id="today"></div></div>
+<h1>Make today count. 🌷</h1><p class="sub">A little progress every day adds up.</p>
+<section class="panel"><div class="progress-head"><strong>Today's progress</strong><span class="progress-num" id="percent">0%</span></div><div class="track"><div class="bar" id="bar"></div></div><div class="small" id="count">0 of 0 tasks completed</div></section>
+<section class="panel"><div class="tabs" id="tabs"><button class="tab active" data-kind="To-do">To-do list</button><button class="tab" data-kind="Morning">Morning</button><button class="tab" data-kind="Afternoon">Afternoon</button><button class="tab" data-kind="Evening">Evening</button></div>
+<strong id="sectionTitle">My to-do list</strong><form class="add" id="form"><input id="taskInput" maxlength="100" placeholder="Add a task…" aria-label="New task"><button type="submit">+ Add</button></form><ul class="list" id="list"></ul><div class="empty" id="empty">Nothing here yet. Add your first task above ✨</div></section>
+
+<section class="panel">
+  <div class="progress-head"><strong>Beginner yoga 🌿</strong><span class="small">Move gently · breathe steadily</span></div>
+  <p class="small">Try these beginner-friendly poses slowly. Stop if you feel pain, dizziness or unusual discomfort.</p>
+  <ul class="list" id="yogaList"></ul>
+</section>
+<section class="panel">
+  <div class="progress-head"><strong>Natural skincare routine 🌼</strong><span class="small">Simple and gentle</span></div>
+  <p class="small">Keep it gentle: use products made for skin, patch-test new products, and avoid lemon, baking soda or harsh scrubs on your face.</p>
+  <div class="tabs" id="skinTabs">
+    <button class="tab active" data-skin="Morning">Morning</button>
+    <button class="tab" data-skin="Evening">Evening</button>
+  </div>
+  <ul class="list" id="skinList"></ul>
+</section>
+
+
+<section class="panel" id="meditationPanel">
+  <div class="progress-head"><strong>Meditation & calm time 🧘</strong><span class="small">Pause · breathe · relax</span></div>
+  <p class="small">Choose a short session. The app creates a gentle ambient meditation tone while this page stays open.</p>
+  <div class="tabs" id="meditationChoices">
+    <button class="tab active" data-minutes="3">3 min</button>
+    <button class="tab" data-minutes="5">5 min</button>
+    <button class="tab" data-minutes="10">10 min</button>
+  </div>
+  <div style="font-size:34px;font-weight:700;color:var(--deep);text-align:center;padding:12px" id="meditationClock">03:00</div>
+  <div class="progress-head" style="justify-content:center;gap:8px">
+    <button class="tab active" id="meditationStart">▶ Start</button>
+    <button class="tab" id="meditationPause">Ⅱ Pause</button>
+    <button class="tab" id="meditationReset">↻ Reset</button>
+  </div>
+  <p class="small" id="meditationStatus" style="text-align:center">Choose a duration and press Start.</p>
+</section>
+
+<section class="panel" id="yogaGuide">
+  <div class="progress-head"><strong>Yoga pose guide 🌿</strong><span class="small">Beginner level</span></div>
+  <p class="small">Move slowly, breathe naturally and use a wall or chair for balance when needed. Stop if a pose causes pain, dizziness or breathlessness.</p>
+  <div class="yoga-cards">
+    <article class="yoga-card">
+      <svg viewBox="0 0 160 125" role="img" aria-label="Illustration of mountain pose"><circle cx="80" cy="20" r="9" fill="#d98eaa"/><path d="M80 30 L80 75 M80 43 L58 62 M80 43 L102 62 M80 75 L65 112 M80 75 L95 112" stroke="#a84f70" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M48 114 H112" stroke="#e9b8c9" stroke-width="4" stroke-linecap="round"/></svg>
+      <strong>Mountain pose</strong><span>Stand tall, feet grounded, shoulders relaxed. Hold for 5–8 breaths.</span>
+    </article>
+    <article class="yoga-card">
+      <svg viewBox="0 0 160 125" role="img" aria-label="Illustration of tree pose"><circle cx="78" cy="18" r="9" fill="#d98eaa"/><path d="M78 28 L78 76 M78 42 L58 57 M78 42 L98 57 M78 76 L78 112 M78 76 Q55 82 70 96 L78 96" stroke="#a84f70" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M48 114 H112" stroke="#e9b8c9" stroke-width="4" stroke-linecap="round"/></svg>
+      <strong>Tree pose</strong><span>Balance with one foot at the ankle or calf, never on the knee. Use a wall.</span>
+    </article>
+    <article class="yoga-card">
+      <svg viewBox="0 0 160 125" role="img" aria-label="Illustration of seated easy pose"><circle cx="80" cy="25" r="9" fill="#d98eaa"/><path d="M80 35 L80 70 M80 46 L54 57 M80 46 L106 57 M80 70 Q55 75 48 96 M80 70 Q105 75 112 96 M48 96 Q80 110 112 96" stroke="#a84f70" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M42 112 H118" stroke="#e9b8c9" stroke-width="4" stroke-linecap="round"/></svg>
+      <strong>Easy seated pose</strong><span>Sit comfortably with a tall spine. Rest hands on knees and breathe gently.</span>
+    </article>
+    <article class="yoga-card">
+      <svg viewBox="0 0 160 125" role="img" aria-label="Illustration of child pose"><circle cx="54" cy="55" r="8" fill="#d98eaa"/><path d="M62 60 Q83 57 93 79 L112 95 M68 65 L47 88 L35 105 M93 79 L115 108" stroke="#a84f70" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M28 112 H130" stroke="#e9b8c9" stroke-width="4" stroke-linecap="round"/></svg>
+      <strong>Child's pose</strong><span>Kneel and fold forward only as far as comfortable. Support your head if needed.</span>
+    </article>
+  </div>
+</section>
+
+<section class="panel" id="skinGuide">
+  <div class="progress-head"><strong>Guided skincare 🌼</strong><span class="small">Gentle daily care</span></div>
+  <div class="tabs" id="skinGuideTabs">
+    <button class="tab active" data-guide="Morning">Morning</button>
+    <button class="tab" data-guide="Evening">Evening</button>
+  </div>
+  <ol id="skinGuideSteps" style="padding-left:22px;line-height:1.7"></ol>
+  <p class="small">Use products suited to your skin. In the morning, finish with broad-spectrum SPF 30+ sunscreen. Patch-test new products. Avoid applying lemon juice or baking soda to your face.</p>
+</section>
+
+<section class="panel" id="walkingPanel">
+  <div class="progress-head"><strong>Walking step tracker 🚶</strong><span class="small">Daily movement</span></div>
+  <div style="font-size:36px;font-weight:700;color:var(--deep);text-align:center;margin:12px 0" id="stepCount">0</div>
+  <div class="small" style="text-align:center">steps today</div>
+  <div class="track"><div class="bar" id="stepBar"></div></div>
+  <div class="small" id="stepGoalText" style="text-align:center">Daily goal: 5,000 steps</div>
+  <div class="add"><input id="manualSteps" type="number" min="0" max="100000" placeholder="Add steps manually" aria-label="Add steps manually"><button type="button" id="addSteps">Add</button></div>
+  <button class="tab" type="button" id="motionSteps">Enable motion step counting</button>
+  <p class="small" id="motionStatus">Automatic counting depends on your phone and browser sensor support. Manual entry is always available.</p>
+  <button class="tab" type="button" id="resetSteps">Reset today's steps</button>
+</section>
+
+<section class="panel" id="alarmPanel">
+  <div class="progress-head"><strong>Wake-up alarm ⏰</strong><span class="small">Morning reminder</span></div>
+  <p class="small">Set a wake-up time and turn the alarm on. Keep this app open for the browser alarm to ring.</p>
+  <div class="add"><input type="time" id="wakeTime" value="06:00" aria-label="Wake-up time"><button type="button" id="setAlarm">Set alarm</button></div>
+  <div class="small" id="alarmStatus">Alarm is off.</div>
+  <button class="tab" type="button" id="stopAlarm" style="margin-top:10px">Stop ringing</button>
+</section>
+
+<section class="panel" id="weeklyReport">
+  <div class="progress-head"><strong>Weekly wellness report 📊</strong><span class="small">Last 7 days</span></div>
+  <p class="small">Your report starts collecting activity from today. Check off tasks, yoga and skincare steps to build your weekly picture.</p>
+  <div class="progress-head" style="margin-top:14px"><span>Days with activity</span><strong id="activeDays">0 / 7</strong></div>
+  <div class="track"><div class="bar" id="weeklyBar"></div></div>
+  <div id="weeklySummary" class="small">No activity recorded yet.</div>
+  <ul class="list" id="weeklyDays"></ul>
+</section>
+
+<div class="foot">Your tasks and wellness checklists are saved on this device in this browser.</div></main>
+<script>
+const today=new Date();document.getElementById('today').textContent=today.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+let active='To-do';let tasks=JSON.parse(localStorage.getItem('wip_tasks')||'[]');
+const yogaItems=['Mountain pose (Tadasana) — stand tall and breathe','Cat–Cow — gently move the spine on hands and knees','Child’s pose (Balasana) — rest comfortably','Tree pose (Vrksasana) — balance with support nearby','Easy seated breathing — slow, comfortable breaths'];
+const skinRoutines={
+ Morning:['Wash with a gentle cleanser or rinse with water','Apply a simple moisturiser','Apply broad-spectrum SPF 30+ sunscreen'],
+ Evening:['Cleanse gently to remove sunscreen and dirt','Apply a simple moisturiser','Avoid picking or scrubbing pimples']
+};
+let yogaDone=JSON.parse(localStorage.getItem('wip_yoga')||'[]');
+let skinDone=JSON.parse(localStorage.getItem('wip_skin')||'{}');
+let skinActive='Morning';
+function renderWellness(){
+ const yl=document.getElementById('yogaList');yl.innerHTML='';
+ yogaItems.forEach((name,i)=>{const li=document.createElement('li');li.className='item'+(yogaDone.includes(i)?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=yogaDone.includes(i);cb.setAttribute('aria-label','Complete yoga pose');cb.addEventListener('change',()=>{yogaDone=cb.checked?[...yogaDone,i]:yogaDone.filter(x=>x!==i);localStorage.setItem('wip_yoga',JSON.stringify(yogaDone));renderWellness()});const span=document.createElement('span');span.textContent=name;li.append(cb,span);yl.append(li)});
+ const sl=document.getElementById('skinList');sl.innerHTML='';
+ (skinRoutines[skinActive]||[]).forEach((name,i)=>{const key=skinActive+'-'+i;const li=document.createElement('li');li.className='item'+(skinDone[key]?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!skinDone[key];cb.setAttribute('aria-label','Complete skincare step');cb.addEventListener('change',()=>{skinDone[key]=cb.checked;localStorage.setItem('wip_skin',JSON.stringify(skinDone));renderWellness()});const span=document.createElement('span');span.textContent=name;li.append(cb,span);sl.append(li)});
+ document.querySelectorAll('#skinTabs button').forEach(b=>b.classList.toggle('active',b.dataset.skin===skinActive));
+}
+document.getElementById('skinTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(!b)return;skinActive=b.dataset.skin;renderWellness()});const list=document.getElementById('list'),empty=document.getElementById('empty');
+function save(){localStorage.setItem('wip_tasks',JSON.stringify(tasks));render()}
+function render(){const shown=tasks.filter(t=>t.kind===active);list.innerHTML='';shown.forEach(t=>{const li=document.createElement('li');li.className='item'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.setAttribute('aria-label','Mark task complete');cb.addEventListener('change',()=>{t.done=cb.checked;save()});const span=document.createElement('span');span.textContent=t.text;const del=document.createElement('button');del.className='delete';del.textContent='×';del.title='Delete task';del.addEventListener('click',()=>{tasks=tasks.filter(x=>x.id!==t.id);save()});li.append(cb,span,del);list.append(li)});empty.style.display=shown.length?'none':'block';document.getElementById('sectionTitle').textContent=active==='To-do'?'My to-do list':active+' routine';const total=tasks.length,done=tasks.filter(t=>t.done).length,p=total?Math.round(done/total*100):0;document.getElementById('percent').textContent=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('count').textContent=done+' of '+total+' tasks completed'}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-kind]');if(!b)return;active=b.dataset.kind;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('taskInput');const text=input.value.trim();if(!text)return;tasks.push({id:Date.now()+Math.random(),text,kind:active,done:false});input.value='';save();input.focus()});render();renderWellness();
+</script>
+<script>
+(function(){
+  const nativeSetItem = Storage.prototype.setItem;
+  const historyKey = 'wip_daily_history';
+  function readJSON(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
+    catch (_) { return fallback; }
+  }
+  function dayKey(date) {
+    const y=date.getFullYear(), m=String(date.getMonth()+1).padStart(2,'0'), d=String(date.getDate()).padStart(2,'0');
+    return `${y}-${m}-${d}`;
+  }
+  function recordToday() {
+    const tasksNow=readJSON('wip_tasks',[]);
+    const yogaNow=readJSON('wip_yoga',[]);
+    const skinNow=readJSON('wip_skin',{});
+    const date=dayKey(new Date());
+    const history=readJSON(historyKey,{});
+    history[date]={
+      taskDone:tasksNow.filter(t=>t.done).length,
+      taskTotal:tasksNow.length,
+      yogaDone:yogaNow.length,
+      skinDone:Object.values(skinNow).filter(Boolean).length,
+      totalDone:tasksNow.filter(t=>t.done).length+yogaNow.length+Object.values(skinNow).filter(Boolean).length
+    };
+    nativeSetItem.call(localStorage,historyKey,JSON.stringify(history));
+    drawWeeklyReport();
+  }
+  function drawWeeklyReport() {
+    const daysEl=document.getElementById('weeklyDays');
+    if(!daysEl) return;
+    const history=readJSON(historyKey,{});
+    const today=new Date(); today.setHours(0,0,0,0);
+    let active=0, tasksDone=0, yogaDone=0, skinDone=0;
+    daysEl.innerHTML='';
+    for(let offset=6;offset>=0;offset--){
+      const date=new Date(today); date.setDate(today.getDate()-offset);
+      const key=dayKey(date), data=history[key];
+      const li=document.createElement('li'); li.className='item';
+      const day=document.createElement('span');
+      day.textContent=date.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+      const detail=document.createElement('span');
+      detail.style.flex='2'; detail.style.textAlign='right'; detail.style.color='var(--muted)';
+      if(data){
+        active++; tasksDone+=data.taskDone||0; yogaDone+=data.yogaDone||0; skinDone+=data.skinDone||0;
+        detail.textContent=`Tasks ${data.taskDone||0}/${data.taskTotal||0} · Yoga ${data.yogaDone||0} · Skin ${data.skinDone||0}`;
+      } else detail.textContent='No check-ins yet';
+      li.append(day,detail); daysEl.append(li);
+    }
+    document.getElementById('activeDays').textContent=`${active} / 7`;
+    document.getElementById('weeklyBar').style.width=(active/7*100)+'%';
+    document.getElementById('weeklySummary').textContent=
+      `${tasksDone} task completions · ${yogaDone} yoga poses checked · ${skinDone} skincare steps checked this week.`;
+  }
+  Storage.prototype.setItem=function(key,value){
+    nativeSetItem.call(this,key,value);
+    if(key==='wip_tasks'||key==='wip_yoga'||key==='wip_skin') recordToday();
+  };
+  drawWeeklyReport();
+})();
+</script>
+
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  // Guided skincare instructions
+  const guide={
+    Morning:['Cleanse gently or rinse with water.','Apply a moisturiser that suits your skin.','Apply broad-spectrum SPF 30+ sunscreen; reapply when needed outdoors.'],
+    Evening:['Wash away dirt, sweat and sunscreen with a gentle cleanser.','Apply moisturiser to comfortable, slightly damp skin.','Avoid picking pimples and avoid harsh scrubs.']
+  };
+  let guideMode='Morning';
+  function drawGuide(){
+    $('skinGuideSteps').innerHTML='';
+    guide[guideMode].forEach(s=>{const li=document.createElement('li');li.textContent=s;$('skinGuideSteps').append(li)});
+    document.querySelectorAll('#skinGuideTabs button').forEach(b=>b.classList.toggle('active',b.dataset.guide===guideMode));
+  }
+  $('skinGuideTabs').addEventListener('click',e=>{const b=e.target.closest('[data-guide]');if(b){guideMode=b.dataset.guide;drawGuide()}});
+  drawGuide();
+
+  // Meditation ambient tone and countdown
+  let duration=180, remaining=180, timer=null, audioCtx=null, oscillators=[];
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  function showMeditation(){$('meditationClock').textContent=fmt(remaining)}
+  function stopTone(){oscillators.forEach(o=>{try{o.stop()}catch(_){}});oscillators=[];if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null}}
+  function startTone(){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    audioCtx=new AC();const master=audioCtx.createGain();master.gain.value=0.025;master.connect(audioCtx.destination);
+    [174.61,261.63].forEach((hz,i)=>{const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type='sine';o.frequency.value=hz;g.gain.value=i?0.35:0.65;o.connect(g);g.connect(master);o.start();oscillators.push(o)});
+  }
+  function finishMeditation(){clearInterval(timer);timer=null;stopTone();$('meditationStatus').textContent='Session complete. Take a moment before moving on. 🌿'}
+  $('meditationChoices').addEventListener('click',e=>{const b=e.target.closest('[data-minutes]');if(!b)return;clearInterval(timer);timer=null;stopTone();duration=Number(b.dataset.minutes)*60;remaining=duration;document.querySelectorAll('#meditationChoices button').forEach(x=>x.classList.toggle('active',x===b));$('meditationStatus').textContent='Ready when you are.';showMeditation()});
+  $('meditationStart').addEventListener('click',()=>{if(timer)return;startTone();$('meditationStatus').textContent='Breathe slowly and comfortably.';timer=setInterval(()=>{remaining--;showMeditation();if(remaining<=0)finishMeditation()},1000)});
+  $('meditationPause').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;stopTone();$('meditationStatus').textContent='Paused.'}});
+  $('meditationReset').addEventListener('click',()=>{clearInterval(timer);timer=null;stopTone();remaining=duration;showMeditation();$('meditationStatus').textContent='Ready when you are.'});
+  showMeditation();
+
+  // Step counter: manual entry plus best-effort motion sensor counting
+  const todayKey=new Date().toISOString().slice(0,10), stepKey='wip_steps_'+todayKey;
+  let steps=Number(localStorage.getItem(stepKey)||0), lastPeak=0, motionEnabled=false;
+  function drawSteps(){ $('stepCount').textContent=steps.toLocaleString();$('stepBar').style.width=Math.min(100,steps/5000*100)+'%';$('stepGoalText').textContent=steps>=5000?'Daily goal reached! 🎉':`Daily goal: 5,000 steps · ${(5000-steps).toLocaleString()} to go`; }
+  function saveSteps(){localStorage.setItem(stepKey,String(steps));drawSteps()}
+  $('addSteps').addEventListener('click',()=>{const n=Math.max(0,Math.floor(Number($('manualSteps').value)||0));steps+=n;$('manualSteps').value='';saveSteps()});
+  $('resetSteps').addEventListener('click',()=>{steps=0;saveSteps();$('motionStatus').textContent='Today’s step count reset.'});
+  function motionHandler(e){
+    const a=e.accelerationIncludingGravity;if(!a)return;
+    const mag=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2);
+    const now=Date.now();
+    if(mag>13.2&&now-lastPeak>420){steps++;lastPeak=now;saveSteps()}
+  }
+  $('motionSteps').addEventListener('click',async()=>{
+    try{
+      if(typeof DeviceMotionEvent==='undefined'){ $('motionStatus').textContent='Motion sensors are not available here. Please add steps manually.';return;}
+      if(typeof DeviceMotionEvent.requestPermission==='function'){const permission=await DeviceMotionEvent.requestPermission();if(permission!=='granted')throw new Error('Permission not granted');}
+      if(!motionEnabled){window.addEventListener('devicemotion',motionHandler);motionEnabled=true;$('motionStatus').textContent='Motion sensor enabled. Keep the page open; counts may not be exact.';$('motionSteps').textContent='Motion counting enabled';}
+    }catch(_){$('motionStatus').textContent='Could not access the motion sensor. Use manual step entry instead.'}
+  });
+  drawSteps();
+
+  // Browser alarm: only reliable while this page remains open and active
+  let alarmTimer=null, alarmAudio=null, alarmOsc=null;
+  function stopRinging(){if(alarmOsc){try{alarmOsc.stop()}catch(_){}}if(alarmAudio){alarmAudio.close().catch(()=>{})}alarmOsc=null;alarmAudio=null}
+  function ringAlarm(){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    alarmAudio=new AC();alarmOsc=alarmAudio.createOscillator();const gain=alarmAudio.createGain();alarmOsc.frequency.value=880;gain.gain.value=.12;alarmOsc.connect(gain);gain.connect(alarmAudio.destination);alarmOsc.start();$('alarmStatus').textContent='Time to wake up! Good morning 🌞';
+    if('Notification' in window && Notification.permission==='granted')new Notification('Work in Progress',{body:'Good morning! Your wake-up reminder is ringing.'});
+  }
+  $('setAlarm').addEventListener('click',()=>{
+    clearTimeout(alarmTimer);stopRinging();
+    const value=$('wakeTime').value;if(!value){$('alarmStatus').textContent='Choose a wake-up time first.';return;}
+    const [h,m]=value.split(':').map(Number),now=new Date(),target=new Date();target.setHours(h,m,0,0);if(target<=now)target.setDate(target.getDate()+1);
+    const delay=target-now;alarmTimer=setTimeout(ringAlarm,delay);
+    $('alarmStatus').textContent='Alarm set for '+target.toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})+'. Keep this page open.';
+    if('Notification' in window && Notification.permission==='default')Notification.requestPermission().catch(()=>{});
+  });
+  $('stopAlarm').addEventListener('click',()=>{stopRinging();$('alarmStatus').textContent='Alarm stopped.'});
+})();
+</script>
+
+</body></html>
